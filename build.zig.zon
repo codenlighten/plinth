@@ -1,0 +1,24 @@
+.{
+    .name = .plinth,
+    .version = "0.1.0",
+    .fingerprint = 0xea7f3d158ec6d175, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.16.0-dev.3153+d6f43caad",
+    .dependencies = .{},
+
+    // Test data and generators are deliberately absent: tok/test/ alone holds
+    // a 1.3 MB vendored vocabulary and ~600 KB of oracle output that
+    // consumers have no use for. No public module imports any of it -- see
+    // the `plinth_tok_check` step in tok/build.zig, which compiles the public
+    // module without fixtures present so this stays true.
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "tok/build.zig",
+        "tok/src",
+        "tok/include",
+        "tok/README.md",
+    },
+}

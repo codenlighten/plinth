@@ -1,0 +1,44 @@
+plinth-tok bundles third-party data for testing.
+
+------------------------------------------------------------------------------
+test/fixtures/gpt2_tokenizer.json
+------------------------------------------------------------------------------
+The GPT-2 tokenizer vocabulary and merge table, retrieved from
+https://huggingface.co/gpt2/resolve/main/tokenizer.json
+
+Originally published by OpenAI as part of GPT-2 (https://github.com/openai/gpt-2)
+under the MIT License:
+
+    Copyright (c) 2019 OpenAI
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+    THE SOFTWARE.
+
+This file is used only by the test suite and is not part of the published
+package (see `paths` in build.zig.zon) or of any compiled artifact.
+
+------------------------------------------------------------------------------
+src/unicode_tables.zig
+------------------------------------------------------------------------------
+Generated from the Unicode character database as exposed by the Python `regex`
+module (https://github.com/mrabarnett/mrab-regex), which is licensed under the
+Apache License 2.0. The generated file contains codepoint range data derived
+from the Unicode Character Database, subject to the Unicode License
+(https://www.unicode.org/license.txt).
+
+Regenerate with: python3 tools/gen_unicode_tables.py > src/unicode_tables.zig
