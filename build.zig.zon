@@ -20,5 +20,9 @@
         "tok/src",
         "tok/include",
         "tok/README.md",
+        "gguf/build.zig",
+        "gguf/src",
+        "gguf/include",
+        "gguf/README.md",
     },
 }

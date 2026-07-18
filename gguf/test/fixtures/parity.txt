@@ -1,0 +1,29 @@
+alignment	32
+byte_order	I
+metadata_count	19
+KV	general.architecture	STRING	plinth-test
+KV	general.name	STRING	parity-fixture
+KV	test.u8	UINT8	200
+KV	test.i8	INT8	-50
+KV	test.u16	UINT16	60000
+KV	test.i16	INT16	-12345
+KV	test.u32	UINT32	4000000000
+KV	test.i32	INT32	-2000000000
+KV	test.u64	UINT64	18000000000000000000
+KV	test.i64	INT64	-9000000000000000000
+KV	test.f32	FLOAT32	3.5
+KV	test.f64	FLOAT64	-2.71875
+KV	test.bool_t	BOOL	1
+KV	test.bool_f	BOOL	0
+KV	test.empty_str	STRING	
+KV	test.unicode	STRING	héllo 日本語 👋
+KV	test.tokens	ARRAY:STRING	5	<s>hello▁the日
+KV	test.ints	ARRAY:INT32	5	12310065535
+KV	test.floats	ARRAY:FLOAT32	3	0.5-0.251.75
+tensor_count	6
+T	tok_embd.weight	F32	0	32,256	1056	32768
+T	output.weight	F16	1	32,64	33824	4096
+T	blk.0.attn_q.weight	Q4_0	2	64,64	37920	2304
+T	blk.0.attn_k.weight	Q4_K	12	256,64	40224	9216
+T	blk.0.ffn_up.weight	Q8_0	8	256,128	49440	34816
+T	blk.0.attn_norm.weight	F32	0	32	84256	128

@@ -14,15 +14,21 @@ modules of one package rather than separate packages.)
 | | | |
 |---|---|---|
 | **[tok](tok/)** | byte-level BPE tokenization | ✅ working — module `plinth_tok`, plus a C ABI |
+| **[gguf](gguf/)** | GGUF model-file parsing (zero-copy, bounds-checked) | ✅ working — module `plinth_gguf`, plus a C ABI |
 
-More are planned (GGUF model loading, KV-cache management, continuous
-batching). Each lands as its own module under its own directory.
+More are planned (KV-cache management, continuous batching). Each lands as its
+own module under its own directory.
+
+Both libraries are verified against their reference implementations
+(HuggingFace `tokenizers`; the `gguf` reader) rather than against their own
+output, and both cross-compile to 11 targets.
 
 ## Build
 
 ```sh
-zig build test              # every library's tests
-zig build bench-tok -- corpus.txt 5
+zig build test               # every library's tests
+zig build bench-tok  -- corpus.txt 5
+zig build bench-gguf -- model.gguf 50
 ```
 
 Per-library detail lives in each library's README — see **[tok/README.md](tok/README.md)**.
