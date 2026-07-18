@@ -24,5 +24,9 @@
         "gguf/src",
         "gguf/include",
         "gguf/README.md",
+        "kv/build.zig",
+        "kv/src",
+        "kv/include",
+        "kv/README.md",
     },
 }

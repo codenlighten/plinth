@@ -15,13 +15,15 @@ modules of one package rather than separate packages.)
 |---|---|---|
 | **[tok](tok/)** | byte-level BPE tokenization | ✅ working — module `plinth_tok`, plus a C ABI |
 | **[gguf](gguf/)** | GGUF model-file parsing (zero-copy, bounds-checked) | ✅ working — module `plinth_gguf`, plus a C ABI |
+| **[kv](kv/)** | paged KV-cache block management (PagedAttention-style) | ✅ working — module `plinth_kv`, plus a C ABI |
 
-More are planned (KV-cache management, continuous batching). Each lands as its
-own module under its own directory.
+More may follow (continuous batching, sampling). Each lands as its own module
+under its own directory.
 
-Both libraries are verified against their reference implementations
-(HuggingFace `tokenizers`; the `gguf` reader) rather than against their own
-output, and both cross-compile to 11 targets.
+Every library is verified against an independent standard — the reference
+implementation where one exists (HuggingFace `tokenizers`; the `gguf` reader),
+or, for `kv`, a shadow model plus structural invariants under randomized
+operations. All three cross-compile to 11 targets.
 
 ## Build
 
@@ -29,6 +31,7 @@ output, and both cross-compile to 11 targets.
 zig build test               # every library's tests
 zig build bench-tok  -- corpus.txt 5
 zig build bench-gguf -- model.gguf 50
+zig build bench-kv   -- 16384 16 20000000
 ```
 
 Per-library detail lives in each library's README — see **[tok/README.md](tok/README.md)**.

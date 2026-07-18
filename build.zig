@@ -11,16 +11,19 @@
 //! Modules:
 //!   plinth_tok  -- byte-level BPE tokenization
 //!   plinth_gguf -- GGUF model-file parsing
+//!   plinth_kv   -- paged KV-cache block management
 //!
 //! Steps:
 //!   zig build test               all libraries
 //!   zig build bench-tok  -- ...  plinth-tok throughput
 //!   zig build bench-gguf -- ...  plinth-gguf parse throughput
+//!   zig build bench-kv   -- ...  plinth-kv throughput
 
 const std = @import("std");
 
 const tok = @import("tok/build.zig");
 const gguf = @import("gguf/build.zig");
+const kv = @import("kv/build.zig");
 
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
@@ -34,6 +37,11 @@ pub fn build(b: *std.Build) void {
         .test_step = test_step,
     });
     _ = gguf.add(b, .{
+        .target = target,
+        .optimize = optimize,
+        .test_step = test_step,
+    });
+    _ = kv.add(b, .{
         .target = target,
         .optimize = optimize,
         .test_step = test_step,
